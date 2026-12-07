@@ -42,3 +42,12 @@ class FactCheckResult(BaseModel):
     claim: str = Field(min_length=1)
     status: Literal["supported", "unsupported", "uncertain"]
     evidence: list[str] = Field(default_factory=list)
+
+
+class DocumentAnalysisOutput(BaseModel):
+    """Combined output from the document analysis workflow."""
+
+    reader_output: ReaderOutput
+    summary: SummaryOutput
+    key_points: list[str]
+    fact_checks: list[FactCheckResult]
