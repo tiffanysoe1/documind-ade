@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocuMind ADE | Agentic Development Environment</title>
+<style>
+:root{--bg:#101827;--panel:#192538;--text:#edf2f8;--muted:#aab8ca;--accent:#83d6c2;--line:#304157}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,sans-serif}
+header{padding:76px 24px 64px;background:linear-gradient(135deg,#172d40,#244b50)}
+.wrap{max-width:1000px;margin:auto;padding:0 24px}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1.08;margin:14px 0}
+h2{font-size:1.8rem;margin:0 0 18px}
+h3{margin:0 0 8px}
+p{color:var(--muted)}
+.lead{font-size:1.2rem;max-width:720px}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p{margin-bottom:0}
+.tag{display:inline-block;border:1px solid #527d79;border-radius:30px;padding:5px 12px;color:var(--accent);font-size:.85rem;margin:5px 5px 0 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+.arrow{color:var(--accent);font-weight:700}
+a{color:var(--accent)}
+code{background:#0d1420;padding:3px 7px;border-radius:5px;color:#b9e7dc}
+footer{padding:30px 0;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="eyebrow">Option 3 · Agentic Development Environment</div>
+<h1>DocuMind ADE</h1>
+<p class="lead">A multi-agent document analysis environment that turns uploaded documents into structured summaries, key points, and evidence-based checks.</p>
+<a href="https://github.com/tiffanysoe1/documind-ade">Explore the GitHub repository →</a>
+</div>
+</header>
+
+<main class="wrap">
+<section>
+<h2>Project overview</h2>
+<p>DocuMind ADE is a locally runnable document analysis application built with Python and Streamlit. Users can upload PDF, DOCX, or TXT files and run a coordinated workflow of specialist agents to make document content easier to understand and review.</p>
+<div>
+<span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Multi-agent workflow</span><span class="tag">Document processing</span><span class="tag">53 passing tests</span>
+</div>
+</section>
+
+<section>
+<h2>Agent team</h2>
+<p>Each agent has a focused responsibility. The orchestrator coordinates their work and combines the results.</p>
+<div class="grid">
+<div class="card"><h3>Reader Agent</h3><p>Extracts and organizes text from supported document formats.</p></div>
+<div class="card"><h3>Summarizer Agent</h3><p>Produces a concise overview of the document's content.</p></div>
+<div class="card"><h3>Key Points Agent</h3><p>Identifies important points and supporting details.</p></div>
+<div class="card"><h3>Fact-Checking Agent</h3><p>Checks whether key points have matching evidence in the original source text.</p></div>
+<div class="card"><h3>Orchestrator</h3><p>Coordinates the specialist agents and assembles a structured analysis result.</p></div>
+</div>
+</section>
+
+<section>
+<h2>How the workflow operates</h2>
+<p>The application follows a clear sequence from document upload to downloadable results.</p>
+<div class="flow">
+<div class="step">Upload document</div><span class="arrow">→</span>
+<div class="step">Read and extract</div><span class="arrow">→</span>
+<div class="step">Summarize and identify points</div><span class="arrow">→</span>
+<div class="step">Check source evidence</div><span class="arrow">→</span>
+<div class="step">Display and export</div>
+</div>
+<p>Results are presented in the Streamlit interface, with options to download analysis outputs as text or JSON.</p>
+</section>
+
+<section>
+<h2>Development environment and tools</h2>
+<div class="grid">
+<div class="card"><h3>Development</h3><p>Python, a project virtual environment, and Codex Desktop were used to build and refine the application.</p></div>
+<div class="card"><h3>Application</h3><p>Streamlit provides the interactive interface. PyMuPDF and python-docx support document extraction, with Pydantic models for structured data.</p></div>
+<div class="card"><h3>Quality checks</h3><p>Pytest is used to run automated tests covering document processing, agent behavior, orchestration, and dashboard functionality.</p></div>
+<div class="card"><h3>Version control</h3><p>Git and GitHub host the project source code and its development history.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Testing and limitations</h2>
+<p>The project includes an automated test suite with <strong>53 passing tests</strong>.</p>
+<p>The summarization and key-point workflows are deterministic and extractive. The fact-checking agent looks for supporting evidence in the supplied source document; it does not independently establish whether a statement is true in the wider world. A missing match means evidence was not found by the check, not necessarily that the statement is false.</p>
+</section>
+
+<section>
+<h2>Run the application locally</h2>
+<p>From the project directory, activate the virtual environment and start Streamlit:</p>
+<p><code>source .venv/bin/activate</code></p>
+<p><code>python -m streamlit run app.py</code></p>
+<p>Then open the local address displayed in the Terminal.</p>
+</section>
+
+<section>
+<h2>Project repository</h2>
+<p>The source code, documentation, and tests are available on GitHub.</p>
+<p><a href="https://github.com/tiffanysoe1/documind-ade">github.com/tiffanysoe1/documind-ade</a></p>
+</section>
+</main>
+<footer><div class="wrap">DocuMind ADE · Agentic Development Environment · 2026</div></footer>
+</body>
+</html>
